@@ -62,7 +62,11 @@ else
 fi
 
 folder="${repo_root%/}/$folder_name"
-mkdir -p "$folder"
+
+if [[ ! -d "$folder" ]]; then
+  echo "Commands folder not found: $folder_name" >&2
+  exit 1
+fi
 
 declare -a files=()
 
